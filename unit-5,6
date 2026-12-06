@@ -1,0 +1,276 @@
+# UNIT VI – ADVANCED ANSIBLE
+
+## 1. Introduction to Advanced Ansible
+
+Advanced Ansible provides features for automating complex infrastructure tasks using roles, playbooks, variables, handlers, facts, tags, and blocks.
+
+It helps administrators manage large environments and automate application deployment.
+
+## 2. Ansible Roles
+
+Roles organize playbooks into reusable directory structures.
+
+Typical role structure:
+
+```text
+webserver/
+├── tasks/
+│   └── main.yml
+├── handlers/
+│   └── main.yml
+├── templates/
+├── files/
+├── vars/
+└── defaults/
+```
+
+Roles improve code organization and reusability.
+
+## 3. Ansible Command-Line Usage
+
+Important commands:
+
+```bash
+ansible --version
+ansible all -i inventory.ini -m ping
+ansible-inventory -i inventory.ini --list
+ansible-playbook playbook.yml
+```
+
+These commands check versions, test connectivity, display inventory, and execute playbooks.
+
+## 4. Ansible Playbooks
+
+Playbooks are YAML files used to define automation tasks.
+
+### Structure of a Playbook
+
+```yaml
+- name: Configure Web Server
+  hosts: webservers
+  become: yes
+
+  tasks:
+    - name: Install Apache
+      apt:
+        name: apache2
+        state: present
+        update_cache: yes
+
+    - name: Start Apache
+      service:
+        name: apache2
+        state: started
+        enabled: yes
+```
+
+### Running a Playbook
+
+```bash
+ansible-playbook -i inventory.ini playbook.yml
+```
+
+## 5. Real-World Playbook Examples
+
+Ansible playbooks can automate:
+
+- Package installation.
+- Service management.
+- User creation.
+- File management.
+- Web server configuration.
+- Application deployment.
+
+Example: Creating a directory.
+
+```yaml
+- name: Create Directory
+  hosts: all
+  tasks:
+    - name: Create application folder
+      file:
+        path: /opt/myapp
+        state: directory
+```
+
+## 6. Handlers
+
+Handlers are special tasks that execute only when notified by another task.
+
+They are commonly used to restart services after configuration changes.
+
+Example:
+
+```yaml
+tasks:
+  - name: Update Apache configuration
+    copy:
+      src: apache.conf
+      dest: /etc/apache2/apache2.conf
+    notify: Restart Apache
+
+handlers:
+  - name: Restart Apache
+    service:
+      name: apache2
+      state: restarted
+```
+
+## 7. Environment Variables
+
+Environment variables store configuration values used by applications and processes.
+
+Example:
+
+```yaml
+- name: Display environment variable
+  hosts: all
+  tasks:
+    - name: Set environment variable
+      shell: echo $HOME
+```
+
+They help manage environment-specific configurations.
+
+## 8. Variables
+
+Variables store reusable values in Ansible playbooks.
+
+Example:
+
+```yaml
+- name: Variable Example
+  hosts: all
+  vars:
+    package_name: apache2
+
+  tasks:
+    - name: Install package
+      apt:
+        name: "{{ package_name }}"
+        state: present
+```
+
+Variables reduce repetition and improve flexibility.
+
+## 9. Facts
+
+Facts are system information automatically collected from managed nodes.
+
+Examples include:
+- Hostname.
+- Operating system.
+- IP address.
+- Memory.
+- Processor details.
+
+Command:
+
+```bash
+ansible all -i inventory.ini -m setup
+```
+
+## 10. Prompts
+
+Ansible prompts allow users to enter variable values when executing playbooks.
+
+Example:
+
+```yaml
+- name: User Input Example
+  hosts: localhost
+  vars_prompt:
+    - name: username
+      prompt: Enter username
+
+  tasks:
+    - name: Display username
+      debug:
+        msg: "Username is {{ username }}"
+```
+
+## 11. Tags
+
+Tags allow selected tasks to be executed from a playbook.
+
+Example:
+
+```yaml
+tasks:
+  - name: Install Apache
+    apt:
+      name: apache2
+      state: present
+    tags: install
+```
+
+Run only tagged tasks:
+
+```bash
+ansible-playbook playbook.yml --tags install
+```
+
+## 12. Blocks
+
+Blocks group multiple related tasks together.
+
+They help organize playbooks and support error handling.
+
+Example:
+
+```yaml
+- name: Block Example
+  hosts: all
+  tasks:
+    - block:
+        - name: Install Apache
+          apt:
+            name: apache2
+            state: present
+      rescue:
+        - debug:
+            msg: "Installation failed"
+      always:
+        - debug:
+            msg: "Task completed"
+```
+
+## 13. Ansible with AWS for Application Deployment
+
+Ansible can automate application deployment on AWS EC2 instances.
+
+### Process
+
+1. Create an EC2 instance in AWS.
+2. Configure SSH access.
+3. Add the EC2 instance to Ansible inventory.
+4. Connect to the instance using Ansible.
+5. Install required packages.
+6. Configure services.
+7. Deploy the application.
+
+Example inventory:
+
+```ini
+[webservers]
+ec2-instance ansible_host=PUBLIC_IP ansible_user=ubuntu ansible_ssh_private_key_file=key.pem
+```
+
+Test connectivity:
+
+```bash
+ansible webservers -i inventory.ini -m ping
+```
+
+## 14. Advantages of Advanced Ansible
+
+- Supports reusable roles.
+- Simplifies complex automation.
+- Provides flexible variables and facts.
+- Supports task grouping and error handling.
+- Automates cloud application deployment.
+- Improves infrastructure management.
+
+## 15. Conclusion
+
+Advanced Ansible provides powerful automation features through roles, playbooks, handlers, variables, facts, prompts, tags, and blocks. It helps automate server configuration and application deployment, including deployments on AWS infrastructure.
