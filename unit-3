@@ -1,0 +1,560 @@
+# UNIT III – NAGIOS MONITORING
+
+## 1. Introduction to Continuous Monitoring
+
+Continuous Monitoring is the process of continuously observing the performance, availability, and health of computer systems, servers, networks, and applications.
+
+It helps administrators identify problems, detect failures, and maintain system availability.
+
+### Importance of Continuous Monitoring
+
+- Helps identify system failures quickly.
+- Improves application availability.
+- Detects performance issues.
+- Helps maintain system reliability.
+- Supports better infrastructure management.
+
+### Benefits of Continuous Monitoring
+
+1. Early problem detection.
+2. Reduced system downtime.
+3. Improved performance.
+4. Better resource utilization.
+5. Increased system reliability.
+
+## 2. Introduction to Nagios
+
+Nagios is an open-source monitoring tool used to monitor servers, network devices, applications, and services.
+
+It continuously checks the availability and performance of infrastructure components and generates alerts when problems occur.
+
+### Features of Nagios
+
+- Monitors servers and network devices.
+- Monitors services such as HTTP, SSH, and FTP.
+- Provides alert notifications.
+- Supports plugins for monitoring.
+- Provides a web-based monitoring interface.
+- Detects service failures.
+- Maintains monitoring history and status information.
+
+### Advantages of Nagios
+
+- Open-source monitoring solution.
+- Flexible configuration.
+- Supports custom plugins.
+- Helps reduce downtime.
+- Provides centralized monitoring.
+- Supports infrastructure monitoring.
+
+## 3. Nagios Architecture
+
+Nagios follows a plugin-based monitoring architecture.
+
+### Main Components
+
+**1. Nagios Core**
+
+Nagios Core is the central monitoring engine responsible for scheduling checks, processing results, and generating alerts.
+
+**2. Plugins**
+
+Plugins perform monitoring operations and return the status of hosts and services.
+
+Examples:
+- check_ping
+- check_http
+- check_ssh
+- check_disk
+
+**3. Hosts**
+
+Hosts represent physical or virtual machines and network devices monitored by Nagios.
+
+**4. Services**
+
+Services represent specific resources or applications running on hosts.
+
+Examples:
+- HTTP service
+- SSH service
+- Disk usage
+- CPU load
+
+**5. Web Interface**
+
+The Nagios web interface displays monitoring information, host status, service status, and alerts.
+
+**6. Notification System**
+
+The notification system sends alerts to administrators when monitored hosts or services encounter problems.
+
+## 4. Nagios Plugins
+
+Nagios plugins are executable programs that perform specific monitoring checks and return results to Nagios.
+
+They can be written in languages such as Bash, Python, C, or Perl.
+
+### Common Nagios Plugins
+
+| Plugin | Purpose |
+|---|---|
+| check_ping | Checks network connectivity |
+| check_http | Checks HTTP server availability |
+| check_ssh | Checks SSH connectivity |
+| check_disk | Checks disk usage |
+| check_load | Checks system load |
+| check_procs | Checks running processes |
+
+### Plugin Return Codes
+
+| Exit Code | State | Meaning |
+|---|---|---|
+| 0 | OK | Service is working correctly |
+| 1 | WARNING | Service has a warning condition |
+| 2 | CRITICAL | Service has a serious problem |
+| 3 | UNKNOWN | Status cannot be determined |
+
+## 5. Soft and Hard States
+
+Nagios uses soft and hard states to determine whether a monitoring problem is temporary or confirmed.
+
+### Soft State
+
+A soft state occurs when a host or service check fails but the configured retry attempts have not yet been completed.
+
+### Hard State
+
+A hard state occurs when the problem continues after the configured retry attempts.
+
+### Difference Between Soft and Hard States
+
+| Soft State | Hard State |
+|---|---|
+| Temporary failure | Confirmed failure |
+| Retry attempts continue | Retry attempts are completed |
+| May recover automatically | Requires attention if the issue persists |
+| Usually does not trigger normal problem notifications | Can trigger notifications |
+
+## 6. Installation of Nagios
+
+Nagios can be installed on Linux systems using package managers or by compiling the source code.
+
+### 6.1 Installation Using Package Managers
+
+Package managers simplify the installation and management of software.
+
+**Ubuntu/Debian:**
+
+Update packages:
+
+```bash
+sudo apt update
+```
+
+Install Nagios:
+
+```bash
+sudo apt install nagios4 nagios-nrpe-plugin
+```
+
+Check the installation:
+
+```bash
+nagios4 --version
+```
+
+**CentOS/RHEL:**
+
+Packages can be installed using:
+
+```bash
+sudo yum install nagios
+```
+
+The exact package name and availability depend on the distribution and configured repositories.
+
+### 6.2 Installation Using dpkg and rpm
+
+These are package management tools used in Linux distributions.
+
+- `dpkg` manages Debian packages.
+- `rpm` manages RPM packages.
+
+Example:
+
+```bash
+sudo dpkg -i package.deb
+```
+
+```bash
+sudo rpm -ivh package.rpm
+```
+
+### 6.3 Installing Prerequisites
+
+Nagios requires supporting software and libraries.
+
+Common prerequisites include:
+- GCC compiler.
+- Make utility.
+- Apache web server.
+- PHP.
+- Required development libraries.
+
+Ubuntu example:
+
+```bash
+sudo apt install build-essential apache2 php libgd-dev
+```
+
+### 6.4 Compiling and Installing Nagios
+
+Nagios can also be installed by downloading and compiling its source code.
+
+General installation process:
+
+1. Download the Nagios source package.
+2. Extract the downloaded archive.
+3. Configure the installation.
+4. Compile the source code.
+5. Install Nagios.
+6. Configure the web interface.
+7. Start the monitoring service.
+
+Typical commands:
+
+```bash
+tar -xzf nagios-*.tar.gz
+cd nagios-*
+./configure
+make all
+sudo make install
+```
+
+The complete compilation process may require additional configuration and dependency installation.
+
+## 7. Setting Up a Web Server
+
+Nagios uses a web server to provide its monitoring interface.
+
+Apache is commonly used as the web server.
+
+Install Apache:
+
+```bash
+sudo apt install apache2
+```
+
+Start Apache:
+
+```bash
+sudo systemctl start apache2
+```
+
+Enable Apache at startup:
+
+```bash
+sudo systemctl enable apache2
+```
+
+Check Apache status:
+
+```bash
+sudo systemctl status apache2
+```
+
+The Nagios web interface can be accessed through a browser after its web configuration and authentication are completed.
+
+## 8. Nagios Command-Line Interface
+
+Nagios provides command-line tools to validate configurations, control monitoring processes, and manage services.
+
+### Important Commands
+
+Check Nagios version:
+
+```bash
+nagios4 --version
+```
+
+Validate configuration:
+
+```bash
+sudo nagios4 -v /etc/nagios4/nagios.cfg
+```
+
+Start Nagios:
+
+```bash
+sudo systemctl start nagios4
+```
+
+Stop Nagios:
+
+```bash
+sudo systemctl stop nagios4
+```
+
+Restart Nagios:
+
+```bash
+sudo systemctl restart nagios4
+```
+
+Check Nagios status:
+
+```bash
+sudo systemctl status nagios4
+```
+
+Restart Apache:
+
+```bash
+sudo systemctl restart apache2
+```
+
+## 9. Nagios Configuration
+
+Nagios configuration defines which hosts and services should be monitored and how monitoring checks should be performed.
+
+Important configuration elements include:
+
+- Host definitions.
+- Service definitions.
+- Commands.
+- Contacts.
+- Time periods.
+- Notifications.
+
+### 9.1 Host Configuration
+
+A host represents a machine or device that Nagios monitors.
+
+Example:
+
+```cfg
+define host {
+    use         linux-server
+    host_name   web-server
+    alias       Web Server
+    address     192.168.1.10
+}
+```
+
+### 9.2 Service Configuration
+
+A service defines a particular resource or application monitored on a host.
+
+Example:
+
+```cfg
+define service {
+    use                  generic-service
+    host_name            web-server
+    service_description  HTTP Service
+    check_command        check_http
+}
+```
+
+This configuration monitors the HTTP service on the specified host.
+
+### 9.3 Monitoring Web Servers
+
+Nagios can monitor Apache and Nginx web servers using the HTTP monitoring plugin.
+
+The `check_http` plugin checks whether a web server responds correctly to HTTP requests.
+
+Example command:
+
+```bash
+/usr/lib/nagios/plugins/check_http -H localhost
+```
+
+It checks the HTTP response from the local web server.
+
+Nagios can generate alerts when a web server becomes unavailable or returns an unexpected response.
+
+## 10. Using the Built-in Nagios Web Interface
+
+Nagios provides a web-based interface to monitor infrastructure and manage monitoring information.
+
+It displays:
+- Host status.
+- Service status.
+- Monitoring alerts.
+- Performance information.
+- Downtime schedules.
+- Monitoring comments.
+
+### 10.1 Managing Hosts
+
+The web interface allows administrators to view monitored hosts and their current status.
+
+Host states include:
+- UP
+- DOWN
+- UNREACHABLE
+
+### 10.2 Managing Services
+
+Administrators can view the status of individual services running on monitored hosts.
+
+Service states include:
+- OK
+- WARNING
+- CRITICAL
+- UNKNOWN
+
+### 10.3 Managing Downtimes
+
+Downtime is a scheduled period during which monitoring notifications are suppressed for maintenance activities.
+
+It helps prevent unnecessary alerts during planned maintenance.
+
+### 10.4 Managing Comments
+
+Administrators can add comments to hosts and services to provide information about maintenance, troubleshooting, or known issues.
+
+### 10.5 Viewing Information
+
+The Nagios interface provides information about:
+- Current monitoring status.
+- Host and service details.
+- Recent alerts.
+- Monitoring history.
+- Scheduled downtime.
+
+## 11. Deploying a Simple Web Application on a Server
+
+A web application can be deployed on a server and monitored using Nagios.
+
+### Deployment Steps
+
+**Step 1: Install Apache**
+
+```bash
+sudo apt update
+sudo apt install apache2
+```
+
+**Step 2: Start Apache**
+
+```bash
+sudo systemctl start apache2
+```
+
+**Step 3: Enable Apache**
+
+```bash
+sudo systemctl enable apache2
+```
+
+**Step 4: Create a Web Page**
+
+```bash
+sudo nano /var/www/html/index.html
+```
+
+Add the following content:
+
+```html
+<html>
+<head>
+    <title>My Web Application</title>
+</head>
+<body>
+    <h1>Welcome to My Web Application</h1>
+    <p>Deployed successfully on Apache Server.</p>
+</body>
+</html>
+```
+
+**Step 5: Verify the Application**
+
+Open a browser and visit:
+
+```text
+http://localhost
+```
+
+**Step 6: Configure Nagios Monitoring**
+
+Create a host and service definition for the web server and configure the `check_http` plugin.
+
+**Step 7: Validate Configuration**
+
+```bash
+sudo nagios4 -v /etc/nagios4/nagios.cfg
+```
+
+**Step 8: Restart Nagios**
+
+```bash
+sudo systemctl restart nagios4
+```
+
+The web application can now be monitored through the Nagios web interface.
+
+## 12. Custom Nagios Plugins (Practical Experiment)
+
+Custom plugins allow administrators to create their own monitoring checks using Bash or Python.
+
+### Example: Bash Plugin
+
+Create a file:
+
+```bash
+nano check_apache.sh
+```
+
+Add:
+
+```bash
+#!/bin/bash
+
+if systemctl is-active --quiet apache2
+then
+    echo "OK - Apache is running"
+    exit 0
+else
+    echo "CRITICAL - Apache is stopped"
+    exit 2
+fi
+```
+
+Make the script executable:
+
+```bash
+chmod +x check_apache.sh
+```
+
+Execute the plugin:
+
+```bash
+./check_apache.sh
+```
+
+Expected output when Apache is running:
+
+```text
+OK - Apache is running
+```
+
+The plugin can be integrated into Nagios by defining a command and using it in a service definition.
+
+## 13. Advantages of Nagios Monitoring
+
+- Continuous infrastructure monitoring.
+- Early failure detection.
+- Customizable monitoring checks.
+- Centralized monitoring interface.
+- Alert and notification support.
+- Improved infrastructure availability.
+- Reduced system downtime.
+
+## 14. Conclusion
+
+Nagios is an effective open-source monitoring tool used to monitor servers, networks, applications, and services. Its plugin-based architecture, host and service monitoring, alerting capabilities, and web interface help administrators maintain infrastructure availability and identify problems quickly.
+
+It is widely used in DevOps environments for continuous monitoring and infrastructure management.
