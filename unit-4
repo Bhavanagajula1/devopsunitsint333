@@ -1,0 +1,611 @@
+# UNIT IV – INFRASTRUCTURE AS CODE WITH TERRAFORM
+
+## 1. Introduction to Infrastructure as Code (IaC)
+
+Infrastructure as Code (IaC) is the practice of managing and provisioning computing infrastructure using configuration files instead of manually configuring hardware and software.
+
+It allows administrators to automate the creation, modification, and management of infrastructure.
+
+Terraform is one of the popular tools used to implement Infrastructure as Code.
+
+### Benefits of Infrastructure as Code
+
+- Automates infrastructure provisioning.
+- Reduces manual configuration.
+- Maintains consistent infrastructure.
+- Improves deployment speed.
+- Reduces human errors.
+- Makes infrastructure easier to manage and reproduce.
+
+## 2. Introduction to Terraform
+
+Terraform is an open-source Infrastructure as Code tool developed by HashiCorp.
+
+It allows users to define, provision, and manage infrastructure using declarative configuration files.
+
+Terraform supports multiple cloud providers, including:
+- Amazon Web Services (AWS).
+- Microsoft Azure.
+- Google Cloud Platform (GCP).
+
+### Benefits of Terraform
+
+1. Infrastructure automation.
+2. Multi-cloud support.
+3. Reusable configuration files.
+4. Infrastructure version control.
+5. Resource dependency management.
+6. Consistent infrastructure deployment.
+
+### Use Cases of Terraform
+
+- Creating virtual machines.
+- Creating virtual networks.
+- Managing storage resources.
+- Provisioning cloud infrastructure.
+- Automating infrastructure deployment.
+- Managing development and production environments.
+
+## 3. Terraform Architecture
+
+Terraform architecture consists of several components that work together to provision and manage infrastructure.
+
+### Main Components
+
+**1. Terraform Core**
+
+Terraform Core processes configuration files, builds an execution plan, and manages infrastructure changes.
+
+**2. Providers**
+
+Providers are plugins that allow Terraform to communicate with infrastructure platforms and services.
+
+Examples:
+- AWS Provider.
+- Azure Provider.
+- Google Cloud Provider.
+
+**3. Resources**
+
+Resources represent infrastructure components managed by Terraform.
+
+Examples:
+- Virtual machines.
+- Storage accounts.
+- Networks.
+- Databases.
+
+**4. State File**
+
+The state file stores information about infrastructure resources managed by Terraform.
+
+**5. Configuration Files**
+
+Terraform configuration files define the desired infrastructure using HashiCorp Configuration Language (HCL).
+
+## 4. Terraform Workflow
+
+Terraform follows a workflow to create and manage infrastructure.
+
+### Main Terraform Commands
+
+**Step 1: Initialize**
+
+```bash
+terraform init
+```
+
+Downloads required providers and initializes the working directory.
+
+**Step 2: Validate**
+
+```bash
+terraform validate
+```
+
+Checks whether the configuration files are syntactically valid and internally consistent.
+
+**Step 3: Plan**
+
+```bash
+terraform plan
+```
+
+Shows the changes Terraform intends to make.
+
+**Step 4: Apply**
+
+```bash
+terraform apply
+```
+
+Applies the planned changes and provisions the infrastructure.
+
+**Step 5: Destroy**
+
+```bash
+terraform destroy
+```
+
+Destroys infrastructure resources managed by the configuration.
+
+### Terraform Workflow Summary
+
+1. Write configuration files.
+2. Initialize Terraform.
+3. Validate configuration.
+4. Generate an execution plan.
+5. Apply the configuration.
+6. Manage or destroy resources when required.
+
+## 5. Installing and Setting Up Terraform
+
+Terraform can be installed on Windows, Linux, and macOS.
+
+### Installation on Windows
+
+1. Download Terraform from the official HashiCorp website.
+2. Extract the downloaded executable.
+3. Add the Terraform directory to the system PATH.
+4. Open PowerShell.
+5. Verify the installation.
+
+Official website:
+
+https://developer.hashicorp.com/terraform/install
+
+Check the installed version:
+
+```powershell
+terraform --version
+```
+
+Initialize Terraform in a project directory:
+
+```powershell
+terraform init
+```
+
+### Installation on Ubuntu
+
+Update packages:
+
+```bash
+sudo apt update
+```
+
+Install required tools:
+
+```bash
+sudo apt install wget gnupg software-properties-common
+```
+
+Add the HashiCorp repository and install Terraform using the official installation instructions.
+
+Verify:
+
+```bash
+terraform --version
+```
+
+## 6. Writing and Managing Terraform Configuration Files
+
+Terraform configuration files define infrastructure resources.
+
+Terraform uses HashiCorp Configuration Language (HCL).
+
+The main configuration file generally uses the `.tf` extension.
+
+### Example Terraform Configuration
+
+Create a file named:
+
+```text
+main.tf
+```
+
+Add the following configuration:
+
+```hcl
+terraform {
+  required_providers {
+    local = {
+      source  = "hashicorp/local"
+      version = "~> 2.5"
+    }
+  }
+}
+
+provider "local" {}
+
+resource "local_file" "example" {
+  filename = "example.txt"
+  content  = "Hello from Terraform!"
+}
+```
+
+This example uses the local provider to create a file.
+
+### Execute the Configuration
+
+Initialize Terraform:
+
+```bash
+terraform init
+```
+
+Validate:
+
+```bash
+terraform validate
+```
+
+Preview changes:
+
+```bash
+terraform plan
+```
+
+Apply configuration:
+
+```bash
+terraform apply
+```
+
+Verify the created file:
+
+```bash
+cat example.txt
+```
+
+This demonstrates Terraform resource management without requiring a cloud account.
+
+## 7. Provisioning Infrastructure on AWS, Azure, and GCP
+
+Terraform supports infrastructure provisioning across multiple cloud platforms.
+
+### 7.1 AWS
+
+Amazon Web Services provides cloud infrastructure such as virtual machines, storage, and networking.
+
+Terraform uses the AWS provider to manage AWS resources.
+
+Example resource:
+
+```hcl
+provider "aws" {
+  region = "ap-south-1"
+}
+
+resource "aws_instance" "example" {
+  ami           = "AMI_ID"
+  instance_type = "t2.micro"
+}
+```
+
+The AMI ID must be replaced with a valid image ID for the selected region.
+
+### 7.2 Microsoft Azure
+
+Microsoft Azure provides cloud services such as virtual machines, storage accounts, and virtual networks.
+
+Terraform uses the AzureRM provider to manage Azure resources.
+
+Example provider:
+
+```hcl
+provider "azurerm" {
+  features {}
+}
+```
+
+Terraform can use this provider to create and manage Azure infrastructure.
+
+### 7.3 Google Cloud Platform
+
+Google Cloud Platform provides cloud computing, storage, networking, and application hosting services.
+
+Terraform uses the Google provider to manage GCP resources.
+
+Example provider:
+
+```hcl
+provider "google" {
+  project = "YOUR_PROJECT_ID"
+  region  = "asia-south1"
+}
+```
+
+### Advantages of Multi-Cloud Provisioning
+
+- Supports multiple cloud platforms.
+- Provides consistent infrastructure management.
+- Reduces manual provisioning.
+- Allows reusable infrastructure configurations.
+
+## 8. Managing Resources and Dependencies
+
+Terraform resources represent infrastructure objects.
+
+Dependencies determine the order in which Terraform creates, updates, or destroys resources.
+
+### Resource Example
+
+```hcl
+resource "local_file" "first" {
+  filename = "first.txt"
+  content  = "First resource"
+}
+
+resource "local_file" "second" {
+  filename = "second.txt"
+  content  = "Second resource"
+  depends_on = [local_file.first]
+}
+```
+
+Here, the second resource depends on the first resource.
+
+Terraform creates the first resource before creating the second.
+
+### Types of Dependencies
+
+**1. Implicit Dependencies**
+
+Terraform automatically identifies dependencies when one resource references another resource's attributes.
+
+**2. Explicit Dependencies**
+
+The `depends_on` argument is used to define dependencies manually.
+
+### Benefits
+
+- Maintains correct resource creation order.
+- Reduces deployment errors.
+- Helps manage complex infrastructure.
+- Ensures dependent resources are handled correctly.
+
+## 9. Terraform State and State Management
+
+Terraform State is a file that stores information about the infrastructure managed by Terraform.
+
+The default state file is:
+
+```text
+terraform.tfstate
+```
+
+### Importance of Terraform State
+
+- Tracks managed resources.
+- Maintains resource information.
+- Helps Terraform identify infrastructure changes.
+- Supports dependency tracking.
+- Helps plan infrastructure updates.
+
+### State Management Commands
+
+List resources:
+
+```bash
+terraform state list
+```
+
+Show resource details:
+
+```bash
+terraform state show RESOURCE_ADDRESS
+```
+
+Display state information:
+
+```bash
+terraform show
+```
+
+Refresh state information:
+
+```bash
+terraform refresh
+```
+
+Note: `terraform refresh` is deprecated in modern Terraform workflows. Use `terraform plan -refresh-only` to review state refresh changes.
+
+### State Management Best Practices
+
+- Do not manually edit state files.
+- Protect state files from unauthorized access.
+- Use remote state storage for team environments.
+- Enable state locking when supported.
+- Never upload sensitive state files to public repositories.
+- Back up important state information.
+
+## 10. Terraform Modules
+
+A Terraform Module is a collection of Terraform configuration files grouped together to create reusable infrastructure components.
+
+Modules help organize large Terraform projects.
+
+### Types of Modules
+
+1. Root Module – The main working directory containing Terraform configuration files.
+2. Child Module – A module called by another module.
+
+### Example Module Structure
+
+```text
+terraform-project/
+│
+├── main.tf
+├── variables.tf
+├── outputs.tf
+│
+└── modules/
+    └── storage/
+        ├── main.tf
+        ├── variables.tf
+        └── outputs.tf
+```
+
+### Advantages of Modules
+
+- Code reusability.
+- Better project organization.
+- Easier maintenance.
+- Reduced code duplication.
+- Consistent infrastructure deployment.
+
+## 11. Terraform Workspaces
+
+Terraform Workspaces allow administrators to manage multiple instances of infrastructure using the same configuration.
+
+They are useful for maintaining separate environments such as development, testing, and production.
+
+### Workspace Commands
+
+List workspaces:
+
+```bash
+terraform workspace list
+```
+
+Create a workspace:
+
+```bash
+terraform workspace new development
+```
+
+Select a workspace:
+
+```bash
+terraform workspace select development
+```
+
+Show the current workspace:
+
+```bash
+terraform workspace show
+```
+
+Delete a workspace:
+
+```bash
+terraform workspace delete development
+```
+
+### Benefits of Workspaces
+
+- Supports multiple environments.
+- Reuses the same configuration.
+- Separates infrastructure state.
+- Simplifies environment management.
+
+Note: Workspaces separate state, but they do not automatically provide complete security or isolation between production and development environments.
+
+## 12. Terraform with Ansible for Advanced Automation
+
+Terraform and Ansible are two important DevOps automation tools.
+
+They can be used together to automate infrastructure provisioning and configuration management.
+
+### Role of Terraform
+
+Terraform is responsible for:
+- Creating virtual machines.
+- Provisioning cloud infrastructure.
+- Creating networks and storage.
+- Managing infrastructure resources.
+
+### Role of Ansible
+
+Ansible is responsible for:
+- Installing software packages.
+- Configuring servers.
+- Managing services.
+- Deploying applications.
+- Automating system administration.
+
+### Working Process
+
+1. Terraform provisions the required infrastructure.
+2. Virtual machines and network resources are created.
+3. Ansible connects to the provisioned machines.
+4. Ansible installs required packages.
+5. Ansible configures services.
+6. Applications are deployed.
+
+### Example
+
+Terraform creates an Ubuntu virtual machine.
+
+Ansible then connects to the virtual machine and installs Apache.
+
+Example Ansible task:
+
+```yaml
+- name: Install Apache
+  hosts: webservers
+  become: yes
+
+  tasks:
+    - name: Install Apache package
+      apt:
+        name: apache2
+        state: present
+        update_cache: yes
+
+    - name: Start Apache service
+      service:
+        name: apache2
+        state: started
+        enabled: yes
+```
+
+### Benefits of Combining Terraform and Ansible
+
+- Complete infrastructure automation.
+- Faster server deployment.
+- Consistent configurations.
+- Reduced manual administration.
+- Separation of infrastructure provisioning and configuration management.
+
+## 13. Best Practices and Security Considerations
+
+Terraform should be used following proper security and infrastructure management practices.
+
+### Best Practices
+
+1. Use meaningful resource names.
+2. Organize configurations into modules.
+3. Use variables instead of hardcoding values.
+4. Validate configurations before applying.
+5. Review execution plans.
+6. Maintain version control.
+7. Use appropriate provider versions.
+8. Avoid unnecessary infrastructure resources.
+
+### Security Considerations
+
+- Never hardcode cloud credentials.
+- Use environment variables or secure credential mechanisms.
+- Protect Terraform state files.
+- Restrict access to cloud resources.
+- Use least-privilege permissions.
+- Avoid committing sensitive files to public repositories.
+- Review infrastructure changes before applying them.
+
+## 14. Advantages of Terraform
+
+- Automates infrastructure provisioning.
+- Supports multiple cloud providers.
+- Uses declarative configuration.
+- Provides resource dependency management.
+- Supports reusable modules.
+- Maintains infrastructure state.
+- Integrates with Ansible and other DevOps tools.
+
+## 15. Conclusion
+
+Terraform is an important Infrastructure as Code tool used to automate the provisioning and management of infrastructure. It supports multiple cloud platforms and provides features such as configuration files, resource management, state management, modules, and workspaces.
+
+When combined with Ansible, Terraform enables end-to-end automation by provisioning infrastructure and configuring servers efficiently. These capabilities make Terraform an important tool in modern DevOps environments.
